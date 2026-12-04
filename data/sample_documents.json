@@ -1,92 +1,92 @@
 [
   {
-    "name": "Database Design and Normalization Guide",
-    "category": "Databases",
-    "description": "Core principles of relational database design, entity modeling, and normal forms.",
-    "content": "Good database design starts by identifying core entities, their attributes, and the cardinality of relationships between tables. Relational schema design relies on primary keys for unique row identification and foreign keys to enforce referential integrity. Normalization organizes columns to reduce redundancy and update anomalies: First Normal Form eliminates repeating groups, Second Normal Form removes partial dependencies on composite keys, and Third Normal Form removes transitive dependencies. When read latency matters more than storage strictness, selective denormalization can reduce expensive multi-table joins while preserving clear source-of-truth boundaries."
+    "name": "Iron Man (2008)",
+    "category": "Marvel",
+    "description": "Tony Stark builds a powered armor suit to escape captivity and becomes a superhero.",
+    "content": "Genius billionaire inventor Tony Stark is captured by militants in Afghanistan and forced to build a missile. Instead, he constructs a miniaturized arc reactor to keep shrapnel from his heart and forges an armored Mark I suit to escape. Returning to Stark Industries, Tony shuts down weapons manufacturing and refines the sleek gold-titanium Mark III armor. When Obadiah Stane betrays him with the Iron Monger suit, Tony defeats Stane and publicly declares himself Iron Man, launching the Avengers initiative."
   },
   {
-    "name": "B-Tree and Hash Indexing Internals",
-    "category": "Databases",
-    "description": "How balanced B-Tree and hash index structures accelerate database lookups.",
-    "content": "Database indexes trade extra write overhead and disk space for dramatically faster read lookups. A B-Tree index keeps keys sorted across balanced pages, supporting equality lookups, prefix searches, and range scans in logarithmic time. Composite B-Tree indexes follow leftmost-prefix ordering, so column sequence in the index definition matters for filter predicates. By contrast, hash indexes map keys through a hash function into buckets for constant-time equality checks, though they cannot evaluate range conditions or sorting operations."
+    "name": "Avengers: Infinity War",
+    "category": "Marvel",
+    "description": "Thanos hunts all six Infinity Stones across the universe while Earth's heroes try to stop him.",
+    "content": "Warlord Thanos sets out to collect the six Infinity Stones—Space, Mind, Reality, Power, Time, and Soul—to wipe out half of all life with a single snap of the Infinity Gauntlet. The Avengers split across space and Earth to defend the stones: Iron Man, Spider-Man, and Doctor Strange battle Thanos on the ruined planet Titan, while Captain America and Black Panther lead Wakanda's armies against the Outriders. Despite heroic sacrifices, Thanos completes the gauntlet and triggers the Decimation."
   },
   {
-    "name": "SQL Query Optimization and Execution Plans",
-    "category": "Databases",
-    "description": "Reading query planner output and tuning slow SQL filters, joins, and sorts.",
-    "content": "Relational query planners evaluate table statistics to pick between sequential scans, index scans, nested loops, and hash joins. Inspecting an execution plan reveals whether a slow SQL query is scanning entire tables due to non-sargable expressions such as wrapping indexed columns in functions. Selecting only needed columns, avoiding N+1 query loops, pushing filter predicates early, and aligning join keys with indexes are practical techniques to cut latency and memory spills."
+    "name": "Avengers: Endgame",
+    "category": "Marvel",
+    "description": "The surviving Avengers use quantum time travel to recover the Infinity Stones and undo the Blip.",
+    "content": "Five years after Thanos erased half of the universe, Scott Lang escapes the Quantum Realm and proposes a time heist to retrieve the six Infinity Stones from the past. Tony Stark solves quantum navigation, and teams travel to New York, Asgard, Morag, and Vormir. Hulk snaps everyone back into existence just before a past version of Thanos attacks Avengers Compound. In the climactic battle, Captain America wields Mjolnir and Tony Stark sacrifices himself with the Stark Gauntlet to defeat Thanos."
   },
   {
-    "name": "ACID Transactions and Isolation Levels",
-    "category": "Databases",
-    "description": "Understanding atomicity, consistency, isolation, durability, and concurrency anomalies.",
-    "content": "Database transactions group multiple reads and writes into an all-or-nothing unit of work. Atomicity guarantees rollback on partial failure, while durability ensures committed changes survive crashes via write-ahead logging. Isolation levels balance concurrency against read anomalies: Read Uncommitted allows dirty reads, Read Committed prevents dirty reads, Repeatable Read prevents non-repeatable reads, and Serializable prevents phantom reads. Many modern engines use Multi-Version Concurrency Control so readers do not block writers."
+    "name": "Black Panther (2018)",
+    "category": "Marvel",
+    "description": "T'Challa returns home to Wakanda to claim the throne and defend its vibranium legacy.",
+    "content": "Following his father's death, Prince T'Challa returns to the technologically advanced African nation of Wakanda to become king and inherit the mantle of Black Panther. Powered by the Heart-Shaped Herb and a kinetic vibranium suit engineered by his sister Shuri, T'Challa faces Erik Killmonger, a militant outsider with royal blood who seeks to distribute Wakandan weapons worldwide. Aided by Okoye and the Dora Milaje, T'Challa defeats Killmonger and opens Wakanda's technology to the world."
   },
   {
-    "name": "RESTful API Design Principles",
-    "category": "Backend Engineering",
-    "description": "Practical conventions for resource endpoints, HTTP methods, status codes, and error envelopes.",
-    "content": "Well-structured REST APIs model domain nouns as predictable endpoints and leverage standard HTTP verbs for actions. GET requests should remain safe and idempotent, POST creates new resources with 201 Created, PATCH applies partial updates, and DELETE removes resources cleanly. Consistent error envelopes containing a machine-readable code, human-friendly message, and field details simplify client integration. Boundary validation with strict schemas prevents malformed data from leaking into business logic."
+    "name": "Doctor Strange (2016)",
+    "category": "Marvel",
+    "description": "Neurosurgeon Stephen Strange masters the mystic arts and guards the Time Stone.",
+    "content": "After a devastating car crash destroys his surgical hands, acclaimed neurosurgeon Stephen Strange travels to Kamar-Taj in Kathmandu seeking healing. Under the Ancient One and Karl Mordo, Strange studies astral projection, sling-ring portals, and mirror-dimension sorcery. When zealot Kaecilius attempts to merge Earth with the Dark Dimension, Strange uses the Eye of Agamotto containing the Time Stone to trap Dormammu in an endless time loop and becomes protector of the New York Sanctum."
   },
   {
-    "name": "Rate Limiting and Circuit Breaker Patterns",
-    "category": "Backend Engineering",
-    "description": "Protecting backend services from traffic spikes and cascading downstream failures.",
-    "content": "Resilient APIs enforce rate limits to prevent single callers from exhausting shared compute or database capacity. Token bucket and sliding-window counters throttle excess traffic with 429 Too Many Requests responses. When calling unstable downstream dependencies, a circuit breaker tracks consecutive failures and opens temporarily to fail fast rather than piling up blocked threads. After a cooldown window, a half-open probe tests recovery before restoring normal traffic."
+    "name": "Batman Begins (2005)",
+    "category": "Batman",
+    "description": "Bruce Wayne trains with the League of Shadows before returning to fight crime in Gotham City.",
+    "content": "Haunted by his parents' murder, young billionaire Bruce Wayne leaves Gotham City to understand the criminal mind. Henri Ducard recruits him into the League of Shadows, teaching Bruce stealth and combat discipline before Bruce rejects their plan to destroy Gotham. Returning home, Bruce works with Lucius Fox at Wayne Enterprises to build armored gear and the Tumbler Batmobile. As Batman, he foils Scarecrow's fear toxin plot and stops Ra's al Ghul from vaporizing Gotham's water supply."
   },
   {
-    "name": "Asynchronous Task Queues and Background Workers",
-    "category": "Backend Engineering",
-    "description": "Decoupling slow jobs from HTTP request cycles using queues, retries, and dead-letter handling.",
-    "content": "Long-running tasks such as report generation, bulk indexing, or email dispatch should not block synchronous API responses. Instead, the web handler validates the request, persists job state, and pushes a lightweight message onto a task queue consumed by background workers. Reliable workers design jobs to be idempotent, apply exponential backoff with jitter on transient errors, and route permanently failing payloads to a dead-letter queue for inspection."
+    "name": "The Dark Knight (2008)",
+    "category": "Batman",
+    "description": "Batman, Jim Gordon, and Harvey Dent confront the Joker as he plunges Gotham into chaos.",
+    "content": "With organized crime cornered by Batman, Lieutenant Jim Gordon, and idealistic District Attorney Harvey Dent, a sadistic criminal mastermind known as the Joker emerges to prove anyone can be corrupted. The Joker orchestrates bank heists, hospital bombings, and a deadly ferry experiment while pushing Batman's no-kill rule to its limit. After the Joker's trap scars Dent and kills Rachel Dawes, Dent becomes Two-Face, forcing Batman to take the blame for Dent's crimes to preserve Gotham's hope."
   },
   {
-    "name": "BM25 Probabilistic Ranking Explained",
-    "category": "Search & IR",
-    "description": "How Okapi BM25 scores keyword relevance using term saturation, IDF, and length normalization.",
-    "content": "Okapi BM25 improves upon classic TF-IDF by introducing non-linear term frequency saturation and tunable document length normalization. Repeating a search term twenty times does not make a document twenty times more relevant; parameter k1 controls how quickly repeated term occurrences saturate. Inverse document frequency downweights ubiquitous words while rewarding rare terms. Parameter b adjusts how strongly longer documents are normalized relative to average corpus length, and per-field weighting boosts matches in titles over body text."
+    "name": "The Dark Knight Rises (2012)",
+    "category": "Batman",
+    "description": "Bane breaks Batman and isolates Gotham City with a nuclear threat eight years after Dent's fall.",
+    "content": "After eight years in seclusion following Harvey Dent's death, Bruce Wayne dons the Batsuit again when masked mercenary Bane infiltrates Gotham's sewers. Bane defeats Batman in brutal hand-to-hand combat, casts Bruce into an underground desert prison known as the Pit, and turns Gotham into a cut-off no-man's-land rigged with a fusion bomb. Assisted by Catwoman Selina Kyle, John Blake, and Jim Gordon, Bruce escapes the Pit and flies the bomb over the bay to save the city."
   },
   {
-    "name": "Text Preprocessing for Lexical Search",
-    "category": "Search & IR",
-    "description": "Normalizing, tokenizing, filtering stopwords, and stemming text consistently for indexing and querying.",
-    "content": "Lexical retrieval engines rely on identical preprocessing across stored documents and incoming user queries. Lowercasing and punctuation stripping prevent superficial mismatches, while stopword removal discards high-frequency filler words that add noise in small corpora and natural-language questions. Stemming algorithms such as Snowball reduce inflected forms like databases and indexing to shared stems so singular and plural queries align without requiring heavy dictionary taggers."
+    "name": "The Batman (2022)",
+    "category": "Batman",
+    "description": "A detective-focused Bruce Wayne decodes cryptic ciphers left by the Riddler across Gotham.",
+    "content": "In his second year as a vigilante, Bruce Wayne patrols a rain-soaked Gotham City alongside Lieutenant James Gordon. When a masked serial killer called the Riddler murders corrupt city officials and leaves cryptic riddles addressed to the Batman, the investigation uncovers a decades-old slush fund tied to mob boss Carmine Falcone and the Wayne family. Partnering with Selina Kyle, Batman unmasks the Riddler's network and rescues trapped citizens after sea walls flood Gotham Square Garden."
   },
   {
-    "name": "Evaluating Search Quality with IR Metrics",
-    "category": "Search & IR",
-    "description": "Measuring retrieval accuracy using Precision@K, Recall@K, MRR, and graded nDCG.",
-    "content": "Offline evaluation benchmarks quantify whether ranking changes genuinely improve relevance. Precision@K checks how many top-ranked results are actually relevant, while Recall@K measures how many total relevant documents were found within the cutoff. Mean Reciprocal Rank evaluates single-answer queries by scoring the position of the first relevant hit. When documents have varying degrees of relevance, Normalized Discounted Cumulative Gain rewards placing highly relevant documents above partially relevant ones."
+    "name": "Joker (2019)",
+    "category": "Batman",
+    "description": "Struggling comedian Arthur Fleck descends into madness and ignites violent unrest in Gotham.",
+    "content": "Set in 1981 Gotham City, lonely party clown and aspiring stand-up comedian Arthur Fleck suffers from a neurological laughing disorder and severe isolation as city social services are defunded. After losing his job and facing public humiliation by talk-show host Murray Franklin, Arthur snaps during a subway confrontation and inadvertently inspires an anti-elite clown protest movement. Painted in full makeup, Arthur appears live on Franklin's broadcast and becomes the symbol of Gotham's chaos."
   },
   {
-    "name": "Consistent Hashing in Distributed Caches",
-    "category": "Distributed Systems",
-    "description": "Distributing keys across cache nodes with minimal data movement during scaling.",
-    "content": "Naive modulo hashing reshuffles nearly every key whenever a cluster adds or removes a cache server. Consistent hashing maps both server nodes and object keys onto a shared hash ring so each key belongs to the next clockwise node. Adding or removing a node only reassigns keys in that local arc. Virtual nodes assign multiple ring positions per physical machine to smooth load skew across heterogeneous hardware."
+    "name": "Inception (2010)",
+    "category": "Hollywood Movies",
+    "description": "Dom Cobb leads a dream-heist team to plant an idea deep inside a target's subconscious.",
+    "content": "Corporate extractor Dom Cobb steals secrets by infiltrating victims' subconscious minds through shared dream technology. Offered a chance to clear his criminal record and return to his children, Cobb agrees to attempt inception: planting a brand-new idea inside heir Robert Fischer's mind across three nested dream layers. Aided by Arthur, Ariadne, Eames, and Yusuf, the team races against collapsing dream physics and Cobb's own guilt-fueled projection of his late wife Mal in Limbo."
   },
   {
-    "name": "Redis Caching Strategies and Eviction Policies",
-    "category": "Distributed Systems",
-    "description": "Cache-aside, write-through, TTL expiration, and LRU eviction patterns for fast reads.",
-    "content": "In-memory caches reduce database load and tail latency for read-heavy workloads. Under the cache-aside pattern, the application checks the cache first, queries the database on a cache miss, and populates the cache with a time-to-live expiration. Write-through caching updates the cache synchronously alongside the primary store to limit staleness. When memory reaches capacity, eviction policies such as Least Recently Used or Least Frequently Used reclaim space while mutex locks prevent cache stampedes."
+    "name": "Interstellar (2014)",
+    "category": "Hollywood Movies",
+    "description": "Pilot Cooper journeys through a wormhole near Saturn to find humanity a new habitable home.",
+    "content": "As global crop blights threaten Earth with famine, former NASA pilot Joseph Cooper joins Professor Brand's Endurance mission to travel through a mysterious wormhole near Saturn. Alongside Amelia Brand, Romilly, and TARS, Cooper explores ocean and ice worlds orbiting the supermassive black hole Gargantua, experiencing extreme relativistic time dilation. Dropping into Gargantua's tesseract, Cooper transmits quantum gravity data to his daughter Murph so humanity can escape Earth."
   },
   {
-    "name": "Container Health Checks and Graceful Shutdown",
-    "category": "Distributed Systems",
-    "description": "Implementing liveness probes, readiness checks, and clean SIGTERM connection draining.",
-    "content": "Reliable service orchestration depends on distinguishing process liveness from dependency readiness. A liveness probe confirms the event loop is responsive, whereas a readiness probe verifies database connections and in-memory indexes are initialized before routing traffic. During deployment or scaling down, catching SIGTERM allows the server to stop accepting new requests, drain active in-flight HTTP calls, and flush database connections cleanly without dropping client responses."
+    "name": "The Matrix (1999)",
+    "category": "Hollywood Movies",
+    "description": "Computer hacker Neo discovers reality is a machine-controlled simulation and joins the rebellion.",
+    "content": "Software programmer Thomas Anderson, known online as hacker Neo, is contacted by enigmatic rebel Morpheus and offered a choice between a blue pill and a red pill. Choosing the red pill awakens Neo to a scorched future where sentient machines harvest human bioelectricity while keeping minds trapped inside a virtual simulation called the Matrix. Trained in martial arts and bullet-time combat alongside Trinity, Neo confronts relentless Agent Smith and embraces his destiny as the One."
   },
   {
-    "name": "Input Validation and SQL Injection Prevention",
-    "category": "Security & Testing",
-    "description": "Securing API boundaries with strict schema checks and parameterized SQL statements.",
-    "content": "Never interpolate untrusted user input directly into SQL strings. Parameterized queries bind input values separately from SQL syntax so the database engine never treats user strings as executable commands. At the HTTP boundary, declarative validation schemas enforce string bounds, reject empty payloads, and verify positive integer identifiers before reaching business logic. Combining strict input validation with least-privilege database access eliminates injection vulnerabilities."
+    "name": "Gladiator (2000)",
+    "category": "Hollywood Movies",
+    "description": "Betrayed Roman general Maximus fights as a slave gladiator in the Colosseum for vengeance.",
+    "content": "Trusted Roman general Maximus Decimus Meridius is named successor by dying Emperor Marcus Aurelius, enraging Aurelius's ambitious son Commodus. Commodus murders his father, orders Maximus's execution, and slaughters his family. Escaping wounded, Maximus is enslaved by trainer Proximo and rises through brutal provincial arenas until reaching Rome's Colosseum. Winning the crowd's loyalty as the Spaniard, Maximus confronts Emperor Commodus in single combat to restore the Roman Republic."
   },
   {
-    "name": "Automated Testing Pyramid for Python APIs",
-    "category": "Security & Testing",
-    "description": "Structuring fast unit tests, isolated SQLite integration tests, and error-path simulations.",
-    "content": "A maintainable test suite balances fast isolated unit tests for core algorithms with realistic integration tests across HTTP routes and persistence layers. Temporary per-test SQLite databases verify real SQL constraints, timestamp behavior, and index updates without polluting development data. Mocking storage failures ensures error handlers return structured 503 responses instead of unhandled exceptions, giving confidence before every refactor."
+    "name": "Jurassic Park (1993)",
+    "category": "Hollywood Movies",
+    "description": "Cloned dinosaurs break free on Isla Nublar after sabotage disables a remote island park.",
+    "content": "Eccentric billionaire John Hammond invites paleontologist Dr. Alan Grant, paleobotanist Ellie Sattler, and chaos theorist Ian Malcolm to preview his secret island theme park populated by dinosaurs cloned from prehistoric DNA in amber. When disgruntled programmer Dennis Nedry disables security fences to steal embryos during a tropical storm, a Tyrannosaurus rex and cunning Velociraptors escape containment. The survivors must restore park power and reach the helipad alive."
   }
 ]

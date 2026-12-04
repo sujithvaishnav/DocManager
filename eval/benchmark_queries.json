@@ -1,83 +1,82 @@
 {
   "positive_queries": [
     {
-      "id": "single_consistent_hashing",
-      "query": "consistent hashing",
+      "id": "single_wakanda",
+      "query": "wakanda vibranium",
       "query_type": "keyword",
       "scenario": "single_target",
       "relevance": {
-        "Consistent Hashing in Distributed Caches": 2
+        "Black Panther (2018)": 2
       }
     },
     {
-      "id": "single_bm25_nl",
-      "query": "Where can I find information about BM25 ranking?",
+      "id": "single_time_stone_nl",
+      "query": "Who guards the Time Stone and studies mystic arts?",
       "query_type": "natural_language",
       "scenario": "single_target",
       "relevance": {
-        "BM25 Probabilistic Ranking Explained": 2
+        "Doctor Strange (2016)": 2
       }
     },
     {
-      "id": "single_sql_injection_nl",
-      "query": "How do I prevent SQL injection?",
+      "id": "single_riddler_nl",
+      "query": "Where can I find information about Riddler ciphers in Gotham?",
       "query_type": "natural_language",
       "scenario": "single_target",
       "relevance": {
-        "Input Validation and SQL Injection Prevention": 2
+        "The Batman (2022)": 2
       }
     },
     {
-      "id": "single_graceful_shutdown",
-      "query": "graceful shutdown SIGTERM",
+      "id": "single_inception_dream",
+      "query": "subconscious dream heist limbo",
       "query_type": "keyword",
       "scenario": "single_target",
       "relevance": {
-        "Container Health Checks and Graceful Shutdown": 2
+        "Inception (2010)": 2
       }
     },
     {
-      "id": "multi_db_design_nl",
-      "query": "Where can I find information about database design?",
+      "id": "multi_tony_infinity_nl",
+      "query": "Where can I find information about Tony Stark and the Infinity Stones?",
       "query_type": "natural_language",
       "scenario": "multi_graded",
       "relevance": {
-        "Database Design and Normalization Guide": 2,
-        "B-Tree and Hash Indexing Internals": 1,
-        "SQL Query Optimization and Execution Plans": 1,
-        "ACID Transactions and Isolation Levels": 1
+        "Avengers: Endgame": 2,
+        "Avengers: Infinity War": 2,
+        "Iron Man (2008)": 1
       }
     },
     {
-      "id": "multi_sql_indexing",
-      "query": "SQL query indexing performance",
+      "id": "multi_joker_gotham",
+      "query": "Joker Gotham chaos",
       "query_type": "keyword",
       "scenario": "multi_graded",
       "relevance": {
-        "B-Tree and Hash Indexing Internals": 2,
-        "SQL Query Optimization and Execution Plans": 2,
-        "Input Validation and SQL Injection Prevention": 1
+        "The Dark Knight (2008)": 2,
+        "Joker (2019)": 2
       }
     },
     {
-      "id": "multi_caching_strategies",
-      "query": "caching strategies distributed cache",
+      "id": "multi_batman_gotham",
+      "query": "Bruce Wayne Batman Gotham",
       "query_type": "keyword",
       "scenario": "multi_graded",
       "relevance": {
-        "Redis Caching Strategies and Eviction Policies": 2,
-        "Consistent Hashing in Distributed Caches": 2
+        "Batman Begins (2005)": 2,
+        "The Batman (2022)": 2,
+        "The Dark Knight Rises (2012)": 1,
+        "The Dark Knight (2008)": 1
       }
     },
     {
-      "id": "multi_api_testing_validation_nl",
-      "query": "How should I structure tests and validation for APIs?",
+      "id": "multi_scifi_space_simulation_nl",
+      "query": "Which movies explore wormhole space travel or simulated reality?",
       "query_type": "natural_language",
       "scenario": "multi_graded",
       "relevance": {
-        "Automated Testing Pyramid for Python APIs": 2,
-        "Input Validation and SQL Injection Prevention": 1,
-        "RESTful API Design Principles": 1
+        "Interstellar (2014)": 2,
+        "The Matrix (1999)": 2
       }
     }
   ],
@@ -93,8 +92,8 @@
       "query_type": "natural_language"
     },
     {
-      "id": "neg_astrophysics_kw",
-      "query": "quantum astrophysics black holes",
+      "id": "neg_accounting_kw",
+      "query": "quarterly tax accounting ledger",
       "query_type": "keyword"
     },
     {

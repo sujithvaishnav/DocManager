@@ -17,19 +17,19 @@ DEFAULT_API_URL = os.getenv("API_BASE_URL", "http://127.0.0.1:8000")
 
 SAMPLE_QUERIES: tuple[tuple[str, str, str], ...] = (
     (
-        "NL: Database Design",
+        "NL: Tony Stark & Infinity Stones",
         "Natural-Language Question",
-        "Where can I find information about database design?",
+        "Where can I find information about Tony Stark and the Infinity Stones?",
     ),
     (
-        "Keyword: Consistent Hashing",
+        "Keyword: Wakanda Vibranium",
         "Keyword Search",
-        "consistent hashing",
+        "wakanda vibranium",
     ),
     (
-        "Keyword: SQL Indexing",
+        "Keyword: Joker Gotham Chaos",
         "Keyword Search",
-        "SQL query indexing",
+        "Joker Gotham chaos",
     ),
     (
         "No Match: Sourdough Recipe",
@@ -137,7 +137,7 @@ def _render_search_tab(client: DocManagerApiClient) -> None:
             query_text = st.text_input(
                 "Enter keywords or ask a natural-language question",
                 value=st.session_state["query_input"],
-                placeholder="e.g., Where can I find information about database design?",
+                placeholder="e.g., Where can I find information about Tony Stark and the Infinity Stones?",
             )
         with col_limit:
             limit = st.number_input("Max Results", min_value=1, max_value=50, value=10, step=1)

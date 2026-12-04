@@ -71,7 +71,7 @@ DocManager/
 │   ├── search/                  # TextPreprocessor, BM25SearchEngine, RelevanceExplanation
 │   └── api/                     # Dependencies & FastAPI route modules
 ├── data/
-│   ├── sample_documents.json    # 15 fictional documents across 5 categories
+│   ├── sample_documents.json    # 15 movie documents (5 Marvel, 5 Batman, 5 Hollywood Movies)
 │   └── seed.py                  # Idempotent CLI & programmatic DB seeder
 ├── eval/
 │   ├── benchmark_queries.json   # Labeled single-target, multi-doc graded & negative queries
@@ -269,9 +269,9 @@ python -m eval.evaluate
 Latest verified benchmark metrics on the 15-document dataset (`python -m eval.evaluate`):
 - **Mean Precision@1:** `1.0000`
 - **Mean Precision@3:** `0.5833` *(4 of 8 queries are single-target queries where max fixed P@3 is `0.33`; multi-doc queries scored `0.67–1.00`)*
-- **Mean Recall@5:** `0.9688`
+- **Mean Recall@5:** `1.0000`
 - **MRR:** `1.0000`
-- **Mean nDCG@5:** `0.9802`
+- **Mean nDCG@5:** `0.9939`
 - **Negative Queries:** `0 / 4` false positives (`0.00%`)
 
 ---
