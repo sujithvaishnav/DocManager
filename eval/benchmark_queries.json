@@ -1,0 +1,106 @@
+{
+  "positive_queries": [
+    {
+      "id": "single_consistent_hashing",
+      "query": "consistent hashing",
+      "query_type": "keyword",
+      "scenario": "single_target",
+      "relevance": {
+        "Consistent Hashing in Distributed Caches": 2
+      }
+    },
+    {
+      "id": "single_bm25_nl",
+      "query": "Where can I find information about BM25 ranking?",
+      "query_type": "natural_language",
+      "scenario": "single_target",
+      "relevance": {
+        "BM25 Probabilistic Ranking Explained": 2
+      }
+    },
+    {
+      "id": "single_sql_injection_nl",
+      "query": "How do I prevent SQL injection?",
+      "query_type": "natural_language",
+      "scenario": "single_target",
+      "relevance": {
+        "Input Validation and SQL Injection Prevention": 2
+      }
+    },
+    {
+      "id": "single_graceful_shutdown",
+      "query": "graceful shutdown SIGTERM",
+      "query_type": "keyword",
+      "scenario": "single_target",
+      "relevance": {
+        "Container Health Checks and Graceful Shutdown": 2
+      }
+    },
+    {
+      "id": "multi_db_design_nl",
+      "query": "Where can I find information about database design?",
+      "query_type": "natural_language",
+      "scenario": "multi_graded",
+      "relevance": {
+        "Database Design and Normalization Guide": 2,
+        "B-Tree and Hash Indexing Internals": 1,
+        "SQL Query Optimization and Execution Plans": 1,
+        "ACID Transactions and Isolation Levels": 1
+      }
+    },
+    {
+      "id": "multi_sql_indexing",
+      "query": "SQL query indexing performance",
+      "query_type": "keyword",
+      "scenario": "multi_graded",
+      "relevance": {
+        "B-Tree and Hash Indexing Internals": 2,
+        "SQL Query Optimization and Execution Plans": 2,
+        "Input Validation and SQL Injection Prevention": 1
+      }
+    },
+    {
+      "id": "multi_caching_strategies",
+      "query": "caching strategies distributed cache",
+      "query_type": "keyword",
+      "scenario": "multi_graded",
+      "relevance": {
+        "Redis Caching Strategies and Eviction Policies": 2,
+        "Consistent Hashing in Distributed Caches": 2
+      }
+    },
+    {
+      "id": "multi_api_testing_validation_nl",
+      "query": "How should I structure tests and validation for APIs?",
+      "query_type": "natural_language",
+      "scenario": "multi_graded",
+      "relevance": {
+        "Automated Testing Pyramid for Python APIs": 2,
+        "Input Validation and SQL Injection Prevention": 1,
+        "RESTful API Design Principles": 1
+      }
+    }
+  ],
+  "negative_queries": [
+    {
+      "id": "neg_sourdough_kw",
+      "query": "sourdough bread baking recipe",
+      "query_type": "keyword"
+    },
+    {
+      "id": "neg_sourdough_nl",
+      "query": "How do I bake sourdough bread?",
+      "query_type": "natural_language"
+    },
+    {
+      "id": "neg_astrophysics_kw",
+      "query": "quantum astrophysics black holes",
+      "query_type": "keyword"
+    },
+    {
+      "id": "neg_cathedrals_nl",
+      "query": "Where can I learn about medieval cathedral architecture?",
+      "query_type": "natural_language"
+    }
+  ]
+}
