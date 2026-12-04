@@ -256,16 +256,6 @@ uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload
 streamlit run frontend/app.py
 ```
 
-### 5. Run Tests & IR Quality Evaluation
-
-```powershell
-# Full unit, integration, and benchmark regression suite
-pytest -v
-
-# Standalone IR evaluation report (Precision@K, Recall@K, MRR, nDCG@K)
-python -m eval.evaluate
-```
-
 Latest verified benchmark metrics on the 15-document dataset (`python -m eval.evaluate`):
 - **Mean Precision@1:** `1.0000`
 - **Mean Precision@3:** `0.5833` *(4 of 8 queries are single-target queries where max fixed P@3 is `0.33`; multi-doc queries scored `0.67–1.00`)*
