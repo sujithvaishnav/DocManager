@@ -1,0 +1,92 @@
+[
+  {
+    "name": "Database Design and Normalization Guide",
+    "category": "Databases",
+    "description": "Core principles of relational database design, entity modeling, and normal forms.",
+    "content": "Good database design starts by identifying core entities, their attributes, and the cardinality of relationships between tables. Relational schema design relies on primary keys for unique row identification and foreign keys to enforce referential integrity. Normalization organizes columns to reduce redundancy and update anomalies: First Normal Form eliminates repeating groups, Second Normal Form removes partial dependencies on composite keys, and Third Normal Form removes transitive dependencies. When read latency matters more than storage strictness, selective denormalization can reduce expensive multi-table joins while preserving clear source-of-truth boundaries."
+  },
+  {
+    "name": "B-Tree and Hash Indexing Internals",
+    "category": "Databases",
+    "description": "How balanced B-Tree and hash index structures accelerate database lookups.",
+    "content": "Database indexes trade extra write overhead and disk space for dramatically faster read lookups. A B-Tree index keeps keys sorted across balanced pages, supporting equality lookups, prefix searches, and range scans in logarithmic time. Composite B-Tree indexes follow leftmost-prefix ordering, so column sequence in the index definition matters for filter predicates. By contrast, hash indexes map keys through a hash function into buckets for constant-time equality checks, though they cannot evaluate range conditions or sorting operations."
+  },
+  {
+    "name": "SQL Query Optimization and Execution Plans",
+    "category": "Databases",
+    "description": "Reading query planner output and tuning slow SQL filters, joins, and sorts.",
+    "content": "Relational query planners evaluate table statistics to pick between sequential scans, index scans, nested loops, and hash joins. Inspecting an execution plan reveals whether a slow SQL query is scanning entire tables due to non-sargable expressions such as wrapping indexed columns in functions. Selecting only needed columns, avoiding N+1 query loops, pushing filter predicates early, and aligning join keys with indexes are practical techniques to cut latency and memory spills."
+  },
+  {
+    "name": "ACID Transactions and Isolation Levels",
+    "category": "Databases",
+    "description": "Understanding atomicity, consistency, isolation, durability, and concurrency anomalies.",
+    "content": "Database transactions group multiple reads and writes into an all-or-nothing unit of work. Atomicity guarantees rollback on partial failure, while durability ensures committed changes survive crashes via write-ahead logging. Isolation levels balance concurrency against read anomalies: Read Uncommitted allows dirty reads, Read Committed prevents dirty reads, Repeatable Read prevents non-repeatable reads, and Serializable prevents phantom reads. Many modern engines use Multi-Version Concurrency Control so readers do not block writers."
+  },
+  {
+    "name": "RESTful API Design Principles",
+    "category": "Backend Engineering",
+    "description": "Practical conventions for resource endpoints, HTTP methods, status codes, and error envelopes.",
+    "content": "Well-structured REST APIs model domain nouns as predictable endpoints and leverage standard HTTP verbs for actions. GET requests should remain safe and idempotent, POST creates new resources with 201 Created, PATCH applies partial updates, and DELETE removes resources cleanly. Consistent error envelopes containing a machine-readable code, human-friendly message, and field details simplify client integration. Boundary validation with strict schemas prevents malformed data from leaking into business logic."
+  },
+  {
+    "name": "Rate Limiting and Circuit Breaker Patterns",
+    "category": "Backend Engineering",
+    "description": "Protecting backend services from traffic spikes and cascading downstream failures.",
+    "content": "Resilient APIs enforce rate limits to prevent single callers from exhausting shared compute or database capacity. Token bucket and sliding-window counters throttle excess traffic with 429 Too Many Requests responses. When calling unstable downstream dependencies, a circuit breaker tracks consecutive failures and opens temporarily to fail fast rather than piling up blocked threads. After a cooldown window, a half-open probe tests recovery before restoring normal traffic."
+  },
+  {
+    "name": "Asynchronous Task Queues and Background Workers",
+    "category": "Backend Engineering",
+    "description": "Decoupling slow jobs from HTTP request cycles using queues, retries, and dead-letter handling.",
+    "content": "Long-running tasks such as report generation, bulk indexing, or email dispatch should not block synchronous API responses. Instead, the web handler validates the request, persists job state, and pushes a lightweight message onto a task queue consumed by background workers. Reliable workers design jobs to be idempotent, apply exponential backoff with jitter on transient errors, and route permanently failing payloads to a dead-letter queue for inspection."
+  },
+  {
+    "name": "BM25 Probabilistic Ranking Explained",
+    "category": "Search & IR",
+    "description": "How Okapi BM25 scores keyword relevance using term saturation, IDF, and length normalization.",
+    "content": "Okapi BM25 improves upon classic TF-IDF by introducing non-linear term frequency saturation and tunable document length normalization. Repeating a search term twenty times does not make a document twenty times more relevant; parameter k1 controls how quickly repeated term occurrences saturate. Inverse document frequency downweights ubiquitous words while rewarding rare terms. Parameter b adjusts how strongly longer documents are normalized relative to average corpus length, and per-field weighting boosts matches in titles over body text."
+  },
+  {
+    "name": "Text Preprocessing for Lexical Search",
+    "category": "Search & IR",
+    "description": "Normalizing, tokenizing, filtering stopwords, and stemming text consistently for indexing and querying.",
+    "content": "Lexical retrieval engines rely on identical preprocessing across stored documents and incoming user queries. Lowercasing and punctuation stripping prevent superficial mismatches, while stopword removal discards high-frequency filler words that add noise in small corpora and natural-language questions. Stemming algorithms such as Snowball reduce inflected forms like databases and indexing to shared stems so singular and plural queries align without requiring heavy dictionary taggers."
+  },
+  {
+    "name": "Evaluating Search Quality with IR Metrics",
+    "category": "Search & IR",
+    "description": "Measuring retrieval accuracy using Precision@K, Recall@K, MRR, and graded nDCG.",
+    "content": "Offline evaluation benchmarks quantify whether ranking changes genuinely improve relevance. Precision@K checks how many top-ranked results are actually relevant, while Recall@K measures how many total relevant documents were found within the cutoff. Mean Reciprocal Rank evaluates single-answer queries by scoring the position of the first relevant hit. When documents have varying degrees of relevance, Normalized Discounted Cumulative Gain rewards placing highly relevant documents above partially relevant ones."
+  },
+  {
+    "name": "Consistent Hashing in Distributed Caches",
+    "category": "Distributed Systems",
+    "description": "Distributing keys across cache nodes with minimal data movement during scaling.",
+    "content": "Naive modulo hashing reshuffles nearly every key whenever a cluster adds or removes a cache server. Consistent hashing maps both server nodes and object keys onto a shared hash ring so each key belongs to the next clockwise node. Adding or removing a node only reassigns keys in that local arc. Virtual nodes assign multiple ring positions per physical machine to smooth load skew across heterogeneous hardware."
+  },
+  {
+    "name": "Redis Caching Strategies and Eviction Policies",
+    "category": "Distributed Systems",
+    "description": "Cache-aside, write-through, TTL expiration, and LRU eviction patterns for fast reads.",
+    "content": "In-memory caches reduce database load and tail latency for read-heavy workloads. Under the cache-aside pattern, the application checks the cache first, queries the database on a cache miss, and populates the cache with a time-to-live expiration. Write-through caching updates the cache synchronously alongside the primary store to limit staleness. When memory reaches capacity, eviction policies such as Least Recently Used or Least Frequently Used reclaim space while mutex locks prevent cache stampedes."
+  },
+  {
+    "name": "Container Health Checks and Graceful Shutdown",
+    "category": "Distributed Systems",
+    "description": "Implementing liveness probes, readiness checks, and clean SIGTERM connection draining.",
+    "content": "Reliable service orchestration depends on distinguishing process liveness from dependency readiness. A liveness probe confirms the event loop is responsive, whereas a readiness probe verifies database connections and in-memory indexes are initialized before routing traffic. During deployment or scaling down, catching SIGTERM allows the server to stop accepting new requests, drain active in-flight HTTP calls, and flush database connections cleanly without dropping client responses."
+  },
+  {
+    "name": "Input Validation and SQL Injection Prevention",
+    "category": "Security & Testing",
+    "description": "Securing API boundaries with strict schema checks and parameterized SQL statements.",
+    "content": "Never interpolate untrusted user input directly into SQL strings. Parameterized queries bind input values separately from SQL syntax so the database engine never treats user strings as executable commands. At the HTTP boundary, declarative validation schemas enforce string bounds, reject empty payloads, and verify positive integer identifiers before reaching business logic. Combining strict input validation with least-privilege database access eliminates injection vulnerabilities."
+  },
+  {
+    "name": "Automated Testing Pyramid for Python APIs",
+    "category": "Security & Testing",
+    "description": "Structuring fast unit tests, isolated SQLite integration tests, and error-path simulations.",
+    "content": "A maintainable test suite balances fast isolated unit tests for core algorithms with realistic integration tests across HTTP routes and persistence layers. Temporary per-test SQLite databases verify real SQL constraints, timestamp behavior, and index updates without polluting development data. Mocking storage failures ensures error handlers return structured 503 responses instead of unhandled exceptions, giving confidence before every refactor."
+  }
+]
