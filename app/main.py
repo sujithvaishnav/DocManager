@@ -9,13 +9,17 @@ from fastapi.responses import JSONResponse
 
 from app.api.routes.documents import router as documents_router
 from app.api.routes.health import router as health_router
+from app.api.routes.search import router as search_router
 from app.config import Settings, get_settings
 from app.exceptions import AppError
 from app.repositories.database import DatabaseManager
 from app.repositories.document_repo import DocumentRepository
 from app.schemas.error import ErrorDetail, ErrorResponse
+from app.search.bm25_engine import BM25SearchEngine, FieldWeights
+from app.search.preprocessor import TextPreprocessor
 from app.services.document_service import DocumentService
 from app.services.duplicate_checker import DuplicateChecker
+from app.services.search_service import SearchService
 
 
 def _error_json_response(
@@ -81,17 +85,39 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     duplicate_checker = DuplicateChecker(
         similarity_threshold=active_settings.duplicate_similarity_threshold
     )
+
+    preprocessor = TextPreprocessor()
+    bm25_engine = BM25SearchEngine(
+        preprocessor=preprocessor,
+        field_weights=FieldWeights(
+            name=active_settings.bm25_weight_name,
+            description=active_settings.bm25_weight_description,
+            category=active_settings.bm25_weight_category,
+            content=active_settings.bm25_weight_content,
+        ),
+        norm_k=active_settings.bm25_norm_k,
+        min_score_threshold=active_settings.min_score_threshold,
+    )
+    search_service = SearchService(
+        repository=document_repo,
+        preprocessor=preprocessor,
+        engine=bm25_engine,
+        default_limit=active_settings.default_search_limit,
+    )
     document_service = DocumentService(
         repository=document_repo,
         duplicate_checker=duplicate_checker,
+        on_change=search_service.invalidate_index,
     )
 
     @asynccontextmanager
     async def lifespan(application: FastAPI) -> AsyncIterator[None]:
         db_manager.initialize_schema()
+        search_service.rebuild_index()
         application.state.db = db_manager
         application.state.document_repo = document_repo
         application.state.document_service = document_service
+        application.state.search_service = search_service
         yield
 
     application = FastAPI(
@@ -103,12 +129,15 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     application.state.db = db_manager
     application.state.document_repo = document_repo
     application.state.document_service = document_service
+    application.state.search_service = search_service
 
     if settings is not None:
         application.dependency_overrides[get_settings] = lambda: active_settings
 
     _register_exception_handlers(application)
     application.include_router(health_router)
+    # Register static search/query routes before /documents/{doc_id}.
+    application.include_router(search_router)
     application.include_router(documents_router)
     return application
 
