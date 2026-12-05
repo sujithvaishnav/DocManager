@@ -288,6 +288,13 @@ Latest verified side-by-side benchmark metrics across 12 positive queries (singl
 | `hybrid` (BM25 + Semantic) | `1.0000` | `0.5000` | `1.0000` | `1.0000` | `1.0000` | `1.0000` | `0/4` (`0.00%`) |
 
 *(Note: 8 of the 12 positive queries have 1 relevant document, which caps fixed-cutoff `Precision@3` at `0.33` for those queries.)*
+Latest verified benchmark metrics on the 15-document dataset (`python -m eval.evaluate`):
+- **Mean Precision@1:** `1.0000`
+- **Mean Precision@3:** `0.5833` *(4 of 8 queries are single-target queries where max fixed P@3 is `0.33`; multi-doc queries scored `0.67–1.00`)*
+- **Mean Recall@5:** `1.0000`
+- **MRR:** `1.0000`
+- **Mean nDCG@5:** `0.9939`
+- **Negative Queries:** `0 / 4` false positives (`0.00%`)
 
 ---
 
