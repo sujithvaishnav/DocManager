@@ -16,6 +16,8 @@ from app.repositories.database import DatabaseManager
 from app.repositories.document_repo import DocumentRepository
 from app.schemas.error import ErrorDetail, ErrorResponse
 from app.search.bm25_engine import BM25SearchEngine, FieldWeights
+from app.search.embedder import Embedder, SentenceTransformerEmbedder
+from app.search.hybrid_engine import HybridSearchEngine
 from app.search.preprocessor import TextPreprocessor
 from app.services.document_service import DocumentService
 from app.services.duplicate_checker import DuplicateChecker
@@ -77,7 +79,11 @@ def _register_exception_handlers(application: FastAPI) -> None:
         )
 
 
-def create_app(settings: Settings | None = None) -> FastAPI:
+def create_app(
+    settings: Settings | None = None,
+    *,
+    embedder: Embedder | None = None,
+) -> FastAPI:
     """Create and configure the FastAPI application instance."""
     active_settings = settings or get_settings()
     db_manager = DatabaseManager(active_settings.database_path)
@@ -98,10 +104,19 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         norm_k=active_settings.bm25_norm_k,
         min_score_threshold=active_settings.min_score_threshold,
     )
+    active_embedder = embedder or SentenceTransformerEmbedder(
+        model_name=active_settings.embedding_model_name
+    )
+    hybrid_engine = HybridSearchEngine(
+        bm25_engine=bm25_engine,
+        embedder=active_embedder,
+        hybrid_alpha=active_settings.hybrid_alpha,
+        min_semantic_threshold=active_settings.min_semantic_threshold,
+    )
     search_service = SearchService(
         repository=document_repo,
         preprocessor=preprocessor,
-        engine=bm25_engine,
+        engine=hybrid_engine,
         default_limit=active_settings.default_search_limit,
     )
     document_service = DocumentService(

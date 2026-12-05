@@ -22,6 +22,11 @@ SAMPLE_QUERIES: tuple[tuple[str, str, str], ...] = (
         "Where can I find information about Tony Stark and the Infinity Stones?",
     ),
     (
+        "Semantic: Time Behaves Strangely",
+        "Natural-Language Question",
+        "movies where time behaves strangely",
+    ),
+    (
         "Keyword: Wakanda Vibranium",
         "Keyword Search",
         "wakanda vibranium",
@@ -38,10 +43,17 @@ SAMPLE_QUERIES: tuple[tuple[str, str, str], ...] = (
     ),
 )
 
+RETRIEVAL_MODE_LABELS: dict[str, str] = {
+    "Hybrid (BM25 + Semantic)": "hybrid",
+    "Keyword Only (BM25)": "keyword",
+    "Semantic Only (Embeddings)": "semantic",
+}
+
 
 def _init_session_state() -> None:
     defaults: dict[str, Any] = {
         "search_mode": "Natural-Language Question",
+        "retrieval_mode": "hybrid",
         "query_input": "",
         "search_response": None,
         "selected_doc_id": None,
@@ -52,12 +64,26 @@ def _init_session_state() -> None:
             st.session_state[key] = val
 
 
-def _execute_search(client: DocManagerApiClient, query: str, mode: str, limit: int) -> None:
+def _execute_search(
+    client: DocManagerApiClient,
+    query: str,
+    query_mode: str,
+    retrieval_mode: str,
+    limit: int,
+) -> None:
     try:
-        if mode == "Natural-Language Question":
-            response = client.query_natural_language(query, limit=limit)
+        if query_mode == "Natural-Language Question":
+            response = client.query_natural_language(
+                query,
+                mode=retrieval_mode,
+                limit=limit,
+            )
         else:
-            response = client.search_keywords(query, limit=limit)
+            response = client.search_keywords(
+                query,
+                mode=retrieval_mode,
+                limit=limit,
+            )
         st.session_state["search_response"] = response
         st.session_state["selected_doc_id"] = None
         st.session_state["selected_doc"] = None
@@ -83,7 +109,13 @@ def _render_sidebar(api_url: str) -> str:
             if st.button(label, use_container_width=True):
                 st.session_state["search_mode"] = mode
                 st.session_state["query_input"] = sample_q
-                _execute_search(client, sample_q, mode, limit=10)
+                _execute_search(
+                    client,
+                    sample_q,
+                    mode,
+                    st.session_state["retrieval_mode"],
+                    limit=10,
+                )
                 st.rerun()
 
     return updated_url
@@ -126,12 +158,28 @@ def _render_search_tab(client: DocManagerApiClient) -> None:
     st.subheader("Search Documents")
 
     with st.form("search_form", clear_on_submit=False):
-        mode = st.radio(
-            "Query Mode",
-            options=("Natural-Language Question", "Keyword Search"),
-            index=0 if st.session_state["search_mode"] == "Natural-Language Question" else 1,
-            horizontal=True,
-        )
+        q_col, r_col = st.columns(2)
+        with q_col:
+            mode = st.radio(
+                "Query Mode",
+                options=("Natural-Language Question", "Keyword Search"),
+                index=0 if st.session_state["search_mode"] == "Natural-Language Question" else 1,
+                horizontal=True,
+            )
+        with r_col:
+            mode_labels = list(RETRIEVAL_MODE_LABELS.keys())
+            current_label = next(
+                (lbl for lbl, val in RETRIEVAL_MODE_LABELS.items() if val == st.session_state["retrieval_mode"]),
+                mode_labels[0],
+            )
+            retrieval_label = st.radio(
+                "Retrieval Engine",
+                options=mode_labels,
+                index=mode_labels.index(current_label),
+                horizontal=True,
+            )
+            retrieval_mode = RETRIEVAL_MODE_LABELS[retrieval_label]
+
         col_query, col_limit = st.columns([4, 1])
         with col_query:
             query_text = st.text_input(
@@ -146,25 +194,31 @@ def _render_search_tab(client: DocManagerApiClient) -> None:
 
     if submitted:
         st.session_state["search_mode"] = mode
+        st.session_state["retrieval_mode"] = retrieval_mode
         st.session_state["query_input"] = query_text
-        _execute_search(client, query_text, mode, int(limit))
+        _execute_search(client, query_text, mode, retrieval_mode, int(limit))
 
     response = st.session_state.get("search_response")
     if response is not None:
         interpreted = response.get("interpreted_terms", [])
         st.info(
             f"{response.get('message', '')}  "
-            f"(Mode: `{response.get('query_type')}` | "
+            f"(Engine: `{response.get('search_mode', 'hybrid')}` | "
+            f"Query Type: `{response.get('query_type')}` | "
             f"Interpreted terms: `{', '.join(interpreted) if interpreted else 'none'}`)"
         )
 
         results = response.get("results", [])
         for rank, item in enumerate(results, start=1):
             with st.container(border=True):
-                title_col, score_col, btn_col = st.columns([4, 1.3, 1.3])
+                title_col, score_col, btn_col = st.columns([4, 1.5, 1.3])
                 with title_col:
                     st.markdown(f"**#{rank}. {item['name']}**")
-                    st.caption(f"Category: {item['category']}")
+                    st.caption(
+                        f"Category: {item['category']} | "
+                        f"BM25: `{item.get('bm25_score', 0.0):.2f}` | "
+                        f"Semantic: `{item.get('semantic_score', 0.0):.2f}`"
+                    )
                 with score_col:
                     st.metric("Relevance", f"{item['score']:.2%}")
                 with btn_col:
@@ -182,7 +236,9 @@ def _render_search_tab(client: DocManagerApiClient) -> None:
                 expl = item.get("explanation", {})
                 with st.expander("Why this document matched"):
                     st.markdown(f"**Summary:** {expl.get('summary', '')}")
+                    signals = ", ".join(expl.get("retrieval_signals", []))
                     st.markdown(
+                        f"**Signals:** `{signals}`  \n"
                         f"**Query Coverage:** {expl.get('query_coverage', '')}  \n"
                         f"**Matched Terms:** `{', '.join(expl.get('matched_terms', []))}`  \n"
                         f"**Matched Fields:** `{', '.join(expl.get('matched_fields', []))}`"
@@ -306,7 +362,7 @@ def main() -> None:
     _init_session_state()
 
     st.title("Document Intelligence & Search System")
-    st.caption("Explainable field-weighted BM25 keyword and natural-language document retrieval.")
+    st.caption("Explainable hybrid (field-weighted BM25 + semantic embeddings) document retrieval.")
 
     api_url = _render_sidebar(DEFAULT_API_URL)
     client = DocManagerApiClient(base_url=api_url)

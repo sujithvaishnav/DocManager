@@ -1,6 +1,6 @@
 """Relevance explanation and content-snippet builder."""
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 import re
 
 from app.search.preprocessor import PreprocessedTokens
@@ -18,6 +18,7 @@ class RelevanceExplanation:
     query_coverage: str
     snippet: str
     summary: str
+    retrieval_signals: list[str] = field(default_factory=lambda: ["lexical_bm25"])
 
 
 def _format_term_list(terms: list[str]) -> str:
@@ -147,4 +148,69 @@ def build_relevance_explanation(
         query_coverage=query_coverage,
         snippet=snippet,
         summary=summary,
+        retrieval_signals=["lexical_bm25"],
+    )
+
+
+def split_sentences(text: str) -> list[str]:
+    """Split text into clean, non-empty sentences for semantic snippet extraction."""
+    collapsed = " ".join(text.split())
+    if not collapsed:
+        return []
+    parts = [s.strip() for s in re.split(r"(?<=[.!?])\s+", collapsed) if s.strip()]
+    return parts if parts else [collapsed]
+
+
+def build_hybrid_explanation(
+    *,
+    query_tokens: PreprocessedTokens,
+    lexical_explanation: RelevanceExplanation | None,
+    bm25_score: float,
+    semantic_score: float,
+    signals: list[str],
+    semantic_snippet: str | None = None,
+    fallback_content: str = "",
+) -> RelevanceExplanation:
+    """Merge lexical and semantic evidence into one transparent explanation."""
+    if lexical_explanation is not None and lexical_explanation.matched_terms:
+        base_summary = lexical_explanation.summary.rstrip(".")
+        if "semantic_embedding" in signals:
+            summary = (
+                f"{base_summary} "
+                f"(BM25: {bm25_score:.2f}, Semantic: {semantic_score:.2f})."
+            )
+        else:
+            summary = f"{base_summary}."
+
+        snippet = (
+            semantic_snippet
+            if semantic_snippet and not lexical_explanation.matched_fields
+            else lexical_explanation.snippet
+        )
+        return RelevanceExplanation(
+            matched_terms=lexical_explanation.matched_terms,
+            matched_fields=lexical_explanation.matched_fields,
+            field_contributions=lexical_explanation.field_contributions,
+            query_coverage=lexical_explanation.query_coverage,
+            snippet=snippet,
+            summary=summary,
+            retrieval_signals=signals,
+        )
+
+    total_terms = len(query_tokens.stems)
+    query_coverage = f"0 of {total_terms} key terms matched"
+    evidence = (semantic_snippet or extract_snippet(fallback_content, [])).strip()
+    short_evidence = evidence if len(evidence) <= 180 else f"{evidence[:177].rsplit(' ', 1)[0]}..."
+    summary = (
+        f"Retrieved via semantic similarity ({semantic_score:.2f}) with no exact keyword overlap; "
+        f'closest passage: "{short_evidence}"'
+    )
+    return RelevanceExplanation(
+        matched_terms=[],
+        matched_fields=[],
+        field_contributions={field: 0.0 for field in SEARCHABLE_FIELDS},
+        query_coverage=query_coverage,
+        snippet=short_evidence,
+        summary=summary,
+        retrieval_signals=signals,
     )

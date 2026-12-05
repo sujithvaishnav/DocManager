@@ -28,6 +28,17 @@ class DocumentRecord:
     updated_at: str
 
 
+@dataclass(frozen=True, slots=True)
+class EmbeddingRecord:
+    """Internal representation of a persisted document embedding row."""
+
+    document_id: int
+    model_name: str
+    dimension: int
+    vector: bytes
+    updated_at: str
+
+
 def _row_to_record(row: sqlite3.Row) -> DocumentRecord:
     """Convert a SQLite row into an immutable DocumentRecord."""
     return DocumentRecord(
@@ -201,6 +212,10 @@ class DocumentRepository:
                 )
                 if cursor.rowcount == 0:
                     return None
+                conn.execute(
+                    "DELETE FROM document_embeddings WHERE document_id = ?;",
+                    (doc_id,),
+                )
                 row = conn.execute(
                     f"SELECT {self._SELECT_COLS} FROM documents WHERE id = ?;",
                     (doc_id,),
@@ -224,3 +239,50 @@ class DocumentRepository:
         with self.db.connection() as conn:
             row = conn.execute("SELECT COUNT(*) AS total FROM documents;").fetchone()
         return int(row["total"]) if row is not None else 0
+
+    def upsert_embedding(
+        self,
+        *,
+        document_id: int,
+        model_name: str,
+        dimension: int,
+        vector: bytes,
+        updated_at: str,
+    ) -> None:
+        """Insert or update a cached embedding vector for an existing document."""
+        with self.db.connection() as conn:
+            conn.execute(
+                """
+                INSERT INTO document_embeddings (
+                    document_id, model_name, dimension, vector, updated_at
+                )
+                VALUES (?, ?, ?, ?, ?)
+                ON CONFLICT(document_id) DO UPDATE SET
+                    model_name = excluded.model_name,
+                    dimension = excluded.dimension,
+                    vector = excluded.vector,
+                    updated_at = excluded.updated_at;
+                """,
+                (document_id, model_name, dimension, sqlite3.Binary(vector), updated_at),
+            )
+
+    def list_embeddings(self) -> dict[int, EmbeddingRecord]:
+        """Return all persisted document embeddings keyed by document_id."""
+        with self.db.connection() as conn:
+            rows = conn.execute(
+                """
+                SELECT document_id, model_name, dimension, vector, updated_at
+                FROM document_embeddings
+                ORDER BY document_id ASC;
+                """
+            ).fetchall()
+        return {
+            int(row["document_id"]): EmbeddingRecord(
+                document_id=int(row["document_id"]),
+                model_name=str(row["model_name"]),
+                dimension=int(row["dimension"]),
+                vector=bytes(row["vector"]),
+                updated_at=str(row["updated_at"]),
+            )
+            for row in rows
+        }

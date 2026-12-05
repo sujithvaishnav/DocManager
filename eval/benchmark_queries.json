@@ -78,6 +78,42 @@
         "Interstellar (2014)": 2,
         "The Matrix (1999)": 2
       }
+    },
+    {
+      "id": "sem_time_dilation_paraphrase",
+      "query": "movies where relativity bends clock speed near gravity",
+      "query_type": "natural_language",
+      "scenario": "semantic_paraphrase",
+      "relevance": {
+        "Interstellar (2014)": 2
+      }
+    },
+    {
+      "id": "sem_virtual_world_uprising",
+      "query": "artificial digital illusion trapping mankind",
+      "query_type": "natural_language",
+      "scenario": "semantic_paraphrase",
+      "relevance": {
+        "The Matrix (1999)": 2
+      }
+    },
+    {
+      "id": "sem_ancient_arena_fighter",
+      "query": "enslaved warrior fighting inside ancient roman amphitheater",
+      "query_type": "natural_language",
+      "scenario": "semantic_paraphrase",
+      "relevance": {
+        "Gladiator (2000)": 2
+      }
+    },
+    {
+      "id": "sem_prehistoric_reptiles_park",
+      "query": "prehistoric reptiles escaping tropical attraction",
+      "query_type": "natural_language",
+      "scenario": "semantic_paraphrase",
+      "relevance": {
+        "Jurassic Park (1993)": 2
+      }
     }
   ],
   "negative_queries": [

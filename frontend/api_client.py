@@ -93,25 +93,32 @@ class DocManagerApiClient:
         """Call GET /health."""
         return self._request("GET", "/health")
 
-    def search_keywords(self, query: str, *, limit: int = 10) -> dict[str, Any]:
+    def search_keywords(
+        self,
+        query: str,
+        *,
+        mode: str = "hybrid",
+        limit: int = 10,
+    ) -> dict[str, Any]:
         """Call GET /documents/search."""
         return self._request(
             "GET",
             "/documents/search",
-            params={"q": query, "limit": limit},
+            params={"q": query, "mode": mode, "limit": limit},
         )
 
     def query_natural_language(
         self,
         query: str,
         *,
+        mode: str = "hybrid",
         limit: int = 10,
     ) -> dict[str, Any]:
         """Call POST /documents/query."""
         return self._request(
             "POST",
             "/documents/query",
-            json_body={"query": query, "limit": limit},
+            json_body={"query": query, "mode": mode, "limit": limit},
         )
 
     def list_documents(self, *, category: str | None = None) -> dict[str, Any]:
