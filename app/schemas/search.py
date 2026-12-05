@@ -3,6 +3,8 @@
 from typing import Literal
 from pydantic import BaseModel, ConfigDict, Field
 
+SearchMode = Literal["hybrid", "keyword", "semantic"]
+
 
 class NaturalLanguageQueryRequest(BaseModel):
     """Request payload for natural-language question search."""
@@ -13,6 +15,10 @@ class NaturalLanguageQueryRequest(BaseModel):
         ge=1,
         le=50,
         description="Maximum number of ranked documents to return.",
+    )
+    mode: SearchMode = Field(
+        default="hybrid",
+        description="Retrieval mode: 'hybrid' (BM25 + semantic), 'keyword' (BM25), or 'semantic'.",
     )
 
 
@@ -27,6 +33,7 @@ class ExplanationResponse(BaseModel):
     query_coverage: str
     snippet: str
     summary: str
+    retrieval_signals: list[str] = Field(default_factory=lambda: ["lexical_bm25"])
 
 
 class SearchResultItem(BaseModel):
@@ -38,6 +45,8 @@ class SearchResultItem(BaseModel):
     description: str
     score: float
     raw_score: float
+    bm25_score: float = 0.0
+    semantic_score: float = 0.0
     explanation: ExplanationResponse
 
 
@@ -46,6 +55,7 @@ class SearchResponse(BaseModel):
 
     query: str
     query_type: Literal["keyword", "natural_language"]
+    search_mode: SearchMode = "hybrid"
     interpreted_terms: list[str]
     total_results: int
     message: str

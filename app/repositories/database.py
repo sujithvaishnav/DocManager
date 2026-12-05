@@ -23,6 +23,15 @@ CREATE TABLE IF NOT EXISTS documents (
 
 CREATE INDEX IF NOT EXISTS idx_documents_category_normalized
     ON documents (category_normalized);
+
+CREATE TABLE IF NOT EXISTS document_embeddings (
+    document_id INTEGER PRIMARY KEY,
+    model_name TEXT NOT NULL,
+    dimension INTEGER NOT NULL,
+    vector BLOB NOT NULL,
+    updated_at TEXT NOT NULL,
+    FOREIGN KEY (document_id) REFERENCES documents(id) ON DELETE CASCADE
+);
 """
 
 

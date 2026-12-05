@@ -34,6 +34,11 @@ class Settings(BaseSettings):
     min_score_threshold: float = Field(default=0.10, ge=0.0, lt=1.0)
     default_search_limit: int = Field(default=10, ge=1, le=100)
 
+    # Hybrid & Semantic Search
+    embedding_model_name: str = "all-MiniLM-L6-v2"
+    hybrid_alpha: float = Field(default=0.50, ge=0.0, le=1.0)
+    min_semantic_threshold: float = Field(default=0.28, ge=0.0, le=1.0)
+
     # Frontend
     api_base_url: str = "http://127.0.0.1:8000"
 

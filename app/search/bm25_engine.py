@@ -43,6 +43,8 @@ class ScoredDocument:
     score: float
     raw_score: float
     explanation: RelevanceExplanation
+    bm25_score: float = 0.0
+    semantic_score: float = 0.0
 
 
 @dataclass(frozen=True, slots=True)
@@ -63,6 +65,7 @@ class Retriever(Protocol):
         query_tokens: PreprocessedTokens,
         *,
         limit: int = 10,
+        apply_threshold: bool = True,
     ) -> list[ScoredDocument]:
         """Return ranked documents matching preprocessed query tokens."""
 
@@ -171,6 +174,7 @@ class BM25SearchEngine:
         query_tokens: PreprocessedTokens,
         *,
         limit: int = 10,
+        apply_threshold: bool = True,
     ) -> list[ScoredDocument]:
         """Score, filter, explain, and rank indexed documents for query_tokens."""
         if not query_tokens.stems or limit <= 0:
@@ -215,7 +219,7 @@ class BM25SearchEngine:
                     continue
 
                 normalized = self.normalize_score(raw_total)
-                if normalized < self.min_score_threshold:
+                if apply_threshold and normalized < self.min_score_threshold:
                     continue
 
                 explanation = build_relevance_explanation(
@@ -226,12 +230,15 @@ class BM25SearchEngine:
                     field_contributions=contributions,
                 )
 
+                rounded_norm = round(normalized, 4)
                 results.append(
                     ScoredDocument(
                         document=indexed_doc.record,
-                        score=round(normalized, 4),
+                        score=rounded_norm,
                         raw_score=round(raw_total, 4),
                         explanation=explanation,
+                        bm25_score=rounded_norm,
+                        semantic_score=0.0,
                     )
                 )
 

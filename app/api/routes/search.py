@@ -8,6 +8,7 @@ from app.api.dependencies import get_search_service
 from app.schemas.search import (
     ExplanationResponse,
     NaturalLanguageQueryRequest,
+    SearchMode,
     SearchResponse,
     SearchResultItem,
 )
@@ -25,6 +26,8 @@ def _to_search_response(outcome: SearchOutcome) -> SearchResponse:
             description=hit.document.description,
             score=hit.score,
             raw_score=hit.raw_score,
+            bm25_score=hit.bm25_score,
+            semantic_score=hit.semantic_score,
             explanation=ExplanationResponse.model_validate(hit.explanation),
         )
         for hit in outcome.results
@@ -32,6 +35,7 @@ def _to_search_response(outcome: SearchOutcome) -> SearchResponse:
     return SearchResponse(
         query=outcome.query,
         query_type=outcome.query_type,
+        search_mode=outcome.search_mode,
         interpreted_terms=outcome.interpreted_terms,
         total_results=len(items),
         message=outcome.message,
@@ -46,10 +50,14 @@ def search_documents(
         int,
         Query(ge=1, le=50, description="Maximum number of ranked documents to return."),
     ] = 10,
+    mode: Annotated[
+        SearchMode,
+        Query(description="Retrieval mode: hybrid, keyword (BM25), or semantic."),
+    ] = "hybrid",
     service: SearchService = Depends(get_search_service),
 ) -> SearchResponse:
-    """Search documents using keyword queries ranked by field-weighted BM25."""
-    outcome = service.search_keywords(q, limit=limit)
+    """Search documents using hybrid (BM25 + semantic), keyword, or semantic retrieval."""
+    outcome = service.search_keywords(q, mode=mode, limit=limit)
     return _to_search_response(outcome)
 
 
@@ -59,5 +67,9 @@ def query_documents_natural_language(
     service: SearchService = Depends(get_search_service),
 ) -> SearchResponse:
     """Retrieve and rank documents for a natural-language question with explanations."""
-    outcome = service.query_natural_language(payload.query, limit=payload.limit)
+    outcome = service.query_natural_language(
+        payload.query,
+        mode=payload.mode,
+        limit=payload.limit,
+    )
     return _to_search_response(outcome)
